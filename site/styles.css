@@ -73,11 +73,15 @@ dd { margin: 0; text-align: right; }
 .featured-heading { display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 .release-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
 .release { display: flex; flex-direction: column; background: var(--paper); }
-.release-art { display: grid; place-items: center; aspect-ratio: 2 / 1; background: #a63124; color: #ffce3c; overflow: hidden; }
-.release:nth-child(2) .release-art { background: #233f3a; color: #d0ddd0; }
-.release:nth-child(3) .release-art { background: #bd761d; color: #f8e5bc; }
-.release:nth-child(4) .release-art { background: #53455d; color: #e3b2a3; }
-.release-art span { width: 43%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #1a1915 0 3%, currentColor 4% 24%, transparent 25%), repeating-radial-gradient(circle, #1a1915 0 3px, #35322c 4px 5px); box-shadow: .4rem .5rem 1rem #1a19154d; }
+
+.release-art { display: grid; align-items: center; justify-items: start; aspect-ratio: 1.48; padding-inline: 9%; background: #d7c4a4; isolation: isolate; }
+.release:nth-child(2) .release-art { background: #c3cec0; }
+.release:nth-child(3) .release-art { background: #b7c9d6; }
+.release:nth-child(4) .release-art { background: #d4bef1; }
+.release-art > * { grid-area: 1 / 1; }
+.compact-disc { width: 65%; margin-left: 30%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #ece9e4 0 4%, #72777d 5% 7%, #e5e4e3 8% 14%, transparent 15%), conic-gradient(from 30deg, #a5b9cc, #fcf4cd, #999baf, #c5b9ee, #e0f1e9, #909bac, #fef1e0, #a5b9cc); box-shadow: .2rem .35rem .6rem #1a191544; }
+.jewel-case { width: 75%; display: flex; padding: .17rem .15rem .17rem .4rem; border: 1px solid #fffc; border-left: .5rem solid #242423; border-radius: .15rem; background: #323132; box-shadow: .2rem .35rem .65rem #1a191555, inset 0 0 0 1px #ffffff42; }
+.jewel-case img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
 .release-info { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 1.15rem; }
 .release-info h3 { margin-top: .35rem; }
 .release-info p + p { margin-top: .18rem; }
