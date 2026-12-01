@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
 :root {
-  --ink: #1a1915; --paper: #f7f3e9; --gold: #ffce3c; --rust: #a63124;
+  --ink: #201b23; --paper: #fbf7ed; --gold: #f5ff55; --rust: #a63124; --lavender: #d9c7ff;
   color: var(--ink); background: var(--paper); font: 1rem/1.55 "DM Sans", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -16,7 +16,7 @@ a:focus-visible { outline: 3px solid #1679ce; outline-offset: 4px; }
 .strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; background: var(--gold); padding: .5rem max(3.5rem, calc((100% - 78rem)/2)); font-size: .83rem; font-weight: 700; }
 .strip span, .eyebrow { letter-spacing: .12em; }
 .mast, .foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.1rem; }
-.brand { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font: 900 1.55rem/1 "Barlow Condensed", Impact, sans-serif; white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font: 900 1.9rem/1 "Barlow Condensed", Impact, sans-serif; white-space: nowrap; }
 .brand i { width: 1.7rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--ink) 9%, var(--gold) 10% 30%, var(--ink) 31% 48%, #514f46 49% 53%, var(--ink) 54%); }
 nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.25rem; }
 nav a { text-decoration: none; font-weight: 700; }
@@ -24,18 +24,22 @@ nav a:hover { text-decoration: underline; }
 .button { display: inline-flex; align-items: center; min-height: 2.85rem; border: 1px solid transparent; padding: .58rem 1.02rem; border-radius: .2rem; background: var(--gold); color: var(--ink); font-weight: 700; text-decoration: none; }
 .button:hover { filter: brightness(1.11); text-decoration: underline; }
 .outline { background: #1a191545; border-color: #fff9; color: white; }
-.hero { color: var(--paper); background: #242017; position: relative; isolation: isolate; }
-.hero::before { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #17130cf5 5%, #17130cdd 31%, #17130c27 76%), url("hero.jpg") center 54% / cover; }
-.hero-inner { padding-block: clamp(4.25rem, 8vw, 8.6rem); }
+.hero { color: var(--ink); background: var(--gold); border-block: 2px solid var(--ink); }
+.hero-inner { display: grid; grid-template-columns: 1.22fr 1fr; align-items: center; gap: clamp(1rem, 3vw, 3.5rem); padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+.hero-copy { min-width: 0; }
+.hero .eyebrow { font-size: .8rem; }
 .eyebrow { font-size: .81rem; font-weight: 800; }
-.hero .eyebrow { color: var(--gold); }
-.eyebrow span { display: inline-block; width: .54em; height: .54em; margin: 0 .35em .14em 0; border-radius: 50%; background: currentColor; }
 h1, h2, h3 { font-family: "Barlow Condensed", Impact, "Arial Narrow", sans-serif; font-weight: 800; line-height: .98; }
-h1 { margin: .25em 0 .23em; font-size: clamp(3.5rem, 10vw, 9rem); letter-spacing: -.035em; }
-h1 em { color: var(--gold); font-style: normal; }
-h2 { margin-top: .12em; font-size: clamp(3rem, 6vw, 5rem); letter-spacing: -.025em; }
+h1 { margin: .15em 0 .2em; font-family: "Barlow Condensed", Impact, sans-serif; font-size: clamp(3.5rem, 10.1vw, 9.5rem); font-weight: 900; line-height: .8; letter-spacing: -.03em; }
+h1 span { display: block; white-space: nowrap; }
+h1 em { font-style: normal; color: #5a298c; }
+h2 { margin-top: .12em; font-size: clamp(3rem, 6vw, 5.5rem); letter-spacing: -.025em; }
 h3 { font-size: 2rem; }
-.intro { max-width: 29rem; font-size: clamp(1rem, 2vw, 1.24rem); }
+.intro { max-width: 28rem; font-size: clamp(1.14rem, 2vw, 1.55rem); font-weight: 700; }
+.hero .outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+.hero-photo { position: relative; align-self: stretch; min-height: 19rem; padding: .5rem; border: 2px solid var(--ink); background: var(--lavender); box-shadow: .45rem .45rem 0 var(--ink); }
+.hero-photo img { position: absolute; inset: .5rem; display: block; width: calc(100% - 1rem); height: calc(100% - 1rem); object-fit: cover; object-position: 60% center; }
+.photo-label { position: absolute; right: 4%; bottom: 7%; display: grid; padding: .65em .9em; background: var(--lavender); border: 2px solid var(--ink); box-shadow: .12em .12em 0 var(--ink); transform: rotate(-7deg); font: 900 clamp(1.25rem, 2.7vw, 2.5rem)/.85 "Barlow Condensed", Impact, sans-serif; text-align: center; }
 .actions { margin-top: 1.5rem; }
 .section, .community, .visit { padding-block: clamp(3rem, 6vw, 6rem); }
 .lede { margin-top: .75rem; }
@@ -64,15 +68,17 @@ dd { margin: 0; text-align: right; }
   .mast { align-items: flex-start; flex-direction: column; }
   nav { gap: .45rem 1rem; font-size: .9rem; }
   nav .button { min-height: 2.4rem; padding: .36rem .6rem; }
-  .hero::before { background-image: linear-gradient(90deg, #17130ced, #17130c72), url("hero.jpg"); background-position: 62% center; }
+  .hero-inner { grid-template-columns: 1fr; gap: 1.8rem; }
+  h1 { font-size: min(18.5vw, 8.5rem); }
+  .hero-photo { min-height: 0; aspect-ratio: 1.75; margin-right: .45rem; }
   .grid, .split { grid-template-columns: 1fr; }
   .card { min-height: 0; padding-top: 2.3rem; }
 }
 
-.featured { padding-block: clamp(3rem, 6vw, 5.5rem); background: #eae1d0; }
+.featured { padding-block: clamp(3rem, 6vw, 5.5rem); background: var(--lavender); border-bottom: 2px solid var(--ink); }
 .featured-heading { display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 .release-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
-.release { display: flex; flex-direction: column; background: var(--paper); }
+.release { display: flex; flex-direction: column; background: var(--paper); border: 2px solid var(--ink); box-shadow: .2rem .2rem 0 var(--ink); }
 
 .release-art { display: grid; align-items: center; justify-items: start; aspect-ratio: 1.48; padding-inline: 9%; background: #d7c4a4; isolation: isolate; }
 .release:nth-child(2) .release-art { background: #c3cec0; }
